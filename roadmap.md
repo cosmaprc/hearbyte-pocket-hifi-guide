@@ -1,5 +1,7 @@
 # Task roadmap
 
+- [x] Replace JIEZI with Neutron output data, update K371 calculations and calculator links, remove Other DACs card, and verify
+
 - [x] Replace M50x chains with EarFun Wave Pro X card
 - [x] Include FiiO Air Link adapter + aptX Lossless note for iPhone use
 - [x] Add best GEQ profile to EarFun Wave Pro X card

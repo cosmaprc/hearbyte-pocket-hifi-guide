@@ -22,15 +22,27 @@ const GlossaryLink = ({ term, children }: { term: string; children: React.ReactN
   </a>
 );
 
+export const neutronPower = {
+  power32MW: 68,
+  power300MW: 14,
+  nominalVoltage: 2,
+};
+export const neutronK371Drive = {
+  voltage: Math.sqrt(neutronPower.power32MW / 1000 * 32),
+  currentMA: Math.sqrt(neutronPower.power32MW / 1000 / 32) * 1000,
+  ceilingDB: 99 + 10 * Math.log10(neutronPower.power32MW),
+  headroomDB: 99 + 10 * Math.log10(neutronPower.power32MW) - 109,
+};
+
 const dongleOutputs = [
   {
-    name: "FiiO JIEZI",
+    name: "Neutron HiFi DAC V1",
     output: "3.5 mm single-ended",
-    published: "Published: L+R ≥ 49 mW + 49 mW (16 Ω), L+R ≥ 34 mW + 34 mW (32 Ω), both at THD+N < 1%.",
+    published: "Independent measurements (ASR, as noted): 68 mW into 32 Ω and 14 mW into 300 Ω. Nominal output: 2 Vrms, with a low-distortion output stage. The 120 Ω row is an estimate using the nominal 2 Vrms output, not a measured result; 14 mW into 300 Ω corresponds to about 2.05 Vrms. Available power and DSP headroom still need checking for each headphone.",
     rows: [
-      { z: "16 Ω", power: "49.00 mW", voltage: "0.885 Vrms", current: "55.34 mArms", limit: "Current limit" },
-      { z: "32 Ω", power: "34.00 mW", voltage: "1.043 Vrms", current: "32.60 mArms", limit: "Voltage rail" },
-      { z: "120 Ω", power: "9.07 mW", voltage: "1.043 Vrms", current: "8.69 mArms", limit: "Voltage rail" },
+      { z: "32 Ω", power: `${neutronPower.power32MW.toFixed(2)} mW`, voltage: `${neutronK371Drive.voltage.toFixed(3)} Vrms`, current: `${neutronK371Drive.currentMA.toFixed(2)} mArms`, limit: "Measured power" },
+      { z: "120 Ω", power: `${(neutronPower.nominalVoltage ** 2 / 120 * 1000).toFixed(2)} mW`, voltage: "2.000 Vrms", current: "16.67 mArms", limit: "Nominal-voltage estimate" },
+      { z: "300 Ω", power: `${neutronPower.power300MW.toFixed(2)} mW`, voltage: "2.049 Vrms", current: "6.83 mArms", limit: "Measured power" },
     ],
   },
   {
@@ -285,7 +297,7 @@ const Index = () => {
                 <><span className="text-neon-magenta">Headphones:</span> <ExtLink href="https://www.akg.com/Headphones/Professional%20Headphones/K371.html" className="text-neon-cyan">AKG K371</ExtLink>.</>,
                 <><span className="text-neon-magenta">EQ:</span> the <span className="text-neon-cyan">PEQ</span> profile above, always on.</>,
                 <>
-                  <span className="text-neon-magenta">DAC (with PEQ):</span> <ExtLink href="https://fiio.com/newsinfo/1065510.html" className="text-neon-cyan">FiiO JIEZI</ExtLink>.
+                  <span className="text-neon-magenta">DAC (with PEQ):</span> <ExtLink href="https://neutronhifi.com/devices/dac/v1/details" className="text-neon-cyan">Neutron HiFi DAC V1</ExtLink>.
                   <div className="mt-2 rounded-md border border-neon-magenta/25 bg-neon-magenta/5 p-3 text-sm">
                     <div className="flex items-baseline gap-2"><span className="text-neon-magenta">Can it drive it?</span> <a href="#demands" title="Why these numbers — do you have enough power?" className="text-xs text-neon-cyan underline-offset-4 hover:underline">why?</a></div>
                     <ul className="mt-1 space-y-0.5">
@@ -299,13 +311,13 @@ const Index = () => {
                       <li>Power needed: <span className="text-neon-cyan">10.00 mW</span></li>
                       <li>Voltage needed: <span className="text-neon-cyan">~0.57 V</span></li>
                       <li>Current needed: <span className="text-neon-cyan">17.68 mA</span></li>
-                      <li>FiiO JIEZI on <span className="text-neon-cyan">3.5 mm single-ended</span>: <span className="text-neon-cyan">34 mW / 1.04 V / 32.60 mA</span></li>
-                      <li>Saturation ceiling: <span className="text-neon-cyan">114.31 dB SPL</span></li>
-                      <li>Headroom left: <span className="text-neon-cyan">+5.31 dB</span></li>
+                      <li>Neutron HiFi DAC V1 on <span className="text-neon-cyan">3.5 mm single-ended</span> at 32 Ω: <span className="text-neon-cyan">{neutronPower.power32MW} mW / {neutronK371Drive.voltage.toFixed(3)} V / {neutronK371Drive.currentMA.toFixed(2)} mA</span></li>
+                      <li>Saturation ceiling: <span className="text-neon-cyan">{neutronK371Drive.ceilingDB.toFixed(2)} dB SPL</span></li>
+                      <li>Headroom left: <span className="text-neon-cyan">+{neutronK371Drive.headroomDB.toFixed(2)} dB</span></li>
                       <li>Verdict: <span className="text-neon-cyan">yes</span></li>
                     </ul>
                     <div className="mt-1">
-                      Run the numbers yourself: <a href="#calculator?mode=A&pLow=49&zLow=16&pHigh=34&zHigh=32&z=32&sens=99&avg=85&crest=14&gain=10" className="text-neon-cyan underline-offset-4 hover:underline">the calculator on this page</a> opens pre-filled and already worked out, <ExtLink href="https://theaudiostuff.com/tools/headphone-power-calculator/#sens=99&u=dbmw&z=32&v=1.04&spl=95&hr=14" className="text-neon-cyan">theaudiostuff.com</ExtLink> also opens pre-filled but doesn't report current, and <ExtLink href="https://headphones.com/pages/headphones-power-calculator" className="text-neon-cyan">headphones.com</ExtLink> gives you the <span className="text-neon-cyan">mA</span> figure but has to be filled in by hand.
+                      Run the numbers yourself: <a href="#calculator?mode=A&pLow=68&zLow=32&pHigh=14&zHigh=300&z=32&sens=99&avg=85&crest=14&gain=10" className="text-neon-cyan underline-offset-4 hover:underline">the calculator on this page</a> opens pre-filled and already worked out, <ExtLink href={`https://theaudiostuff.com/tools/headphone-power-calculator/#sens=99&u=dbmw&z=32&v=${neutronK371Drive.voltage.toFixed(6)}&spl=95&hr=14`} className="text-neon-cyan">theaudiostuff.com</ExtLink> also opens pre-filled but doesn't report current, and <ExtLink href="https://headphones.com/pages/headphones-power-calculator" className="text-neon-cyan">headphones.com</ExtLink> gives you the <span className="text-neon-cyan">mA</span> figure but has to be filled in by hand.
                     </div>
 
                   </div>
@@ -616,10 +628,7 @@ const Index = () => {
 
         <div>
           <SubHeading>Other DACs</SubHeading>
-          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-            <Card title="FiiO JIEZI" href="https://fiio.com/newsinfo/1065510.html">
-              <p>A tiny, cheap <span className="text-neon-cyan">USB-C</span> dongle DAC. The easiest way to get clean sound out of a phone with no headphone jack.</p>
-            </Card>
+          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             <Card title="FiiO QX13" href="https://www.fiio.com/qx13">
               <Bullets
                 items={[
