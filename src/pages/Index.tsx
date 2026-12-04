@@ -506,7 +506,7 @@ const Index = () => {
           {dongleOutputs.map((d) => (
             <article
               key={d.name}
-              className="rounded-xl border border-border bg-card-gradient p-4"
+              className="min-w-0 rounded-xl border border-border bg-card-gradient p-4"
             >
               <h3 className="font-display text-base font-bold text-neon-magenta">{d.name}</h3>
               <p className="mt-1 text-xs text-foreground/70">{d.output}</p>
