@@ -1,5 +1,7 @@
 # Task roadmap
 
+- [x] Add Fosi Audio MD3 output card with both published ratings, sourced measurements, labelled estimates, and verify
+
 - [x] Replace JIEZI with Neutron output data, update K371 calculations and calculator links, remove Other DACs card, and verify
 
 - [x] Replace M50x chains with EarFun Wave Pro X card

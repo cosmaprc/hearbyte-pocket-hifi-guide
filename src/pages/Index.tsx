@@ -34,6 +34,11 @@ export const neutronK371Drive = {
   headroomDB: 99 + 10 * Math.log10(neutronPower.power32MW) - 109,
 };
 
+export const md3Power = {
+  singleEnded: { published32MW: 80, measured300MW: 13.12 },
+  balanced: { published32MW: 180, measured300MW: 52.38 },
+};
+
 const dongleOutputs = [
   {
     name: "Neutron HiFi DAC V1",
@@ -64,6 +69,25 @@ const dongleOutputs = [
       { z: "120 Ω", power: "312.5 mW", voltage: "6.12 Vrms", current: "51.0 mArms", limit: "Voltage limited" },
       { z: "300 Ω", power: "125.0 mW", voltage: "6.12 Vrms", current: "20.4 mArms", limit: "Voltage limited" },
     ],
+  },
+  {
+    name: "Fosi Audio MD3",
+    output: "3.5 mm single-ended / 4.4 mm balanced",
+    published: <>Published: Max Output Power (1 kHz, THD+N &lt; 1%): 3.5 mm ≥{md3Power.singleEnded.published32MW} mW × 2 @ 32 Ω; 4.4 mm ≥{md3Power.balanced.published32MW} mW × 2 @ 32 Ω. Power below is per channel; voltage and current are calculated from power and load. <ExtLink href="https://www.audiohum.com/gb/hi-fi/digital/da-dac-converters/fosi-audio-md3">Published ratings</ExtLink>. Independent RAA maximum-output measurements at 300 Ω: <ExtLink href="https://reference-audio-analyzer.pro/en/user-report-amp.php?id=6587">3.5 mm: 13.12 mW</ExtLink>; <ExtLink href="https://reference-audio-analyzer.pro/en/user-report-amp.php?id=6588">4.4 mm: 52.38 mW</ExtLink>. RAA uses a different maximum-output criterion, not the published THD+N condition. The 120 Ω rows estimate constant voltage from those 300 Ω measurements; they are not measured outputs or guaranteed clean power with DSP.</>,
+    rows: Object.entries(md3Power).flatMap(([output, ratings]) => {
+      const label = output === "singleEnded" ? "3.5 mm" : "4.4 mm";
+      return [
+        { impedance: 32, powerMW: ratings.published32MW, limit: "Published minimum" },
+        { impedance: 120, powerMW: ratings.measured300MW * 300 / 120, limit: "Voltage-based estimate" },
+        { impedance: 300, powerMW: ratings.measured300MW, limit: "RAA maximum output" },
+      ].map(({ impedance, powerMW, limit }) => ({
+        z: `${impedance} Ω · ${label}`,
+        power: `${impedance === 32 ? "≥" : ""}${powerMW.toFixed(2)} mW`,
+        voltage: `${impedance === 32 ? "≥" : ""}${Math.sqrt(powerMW / 1000 * impedance).toFixed(3)} Vrms`,
+        current: `${impedance === 32 ? "≥" : ""}${(Math.sqrt(powerMW / 1000 / impedance) * 1000).toFixed(2)} mArms`,
+        limit,
+      }));
+    }),
   },
 ];
 
@@ -478,7 +502,7 @@ const Index = () => {
         <p className="mb-4 max-w-2xl text-sm text-foreground/80">
           These are the figures the <span className="text-neon-magenta">Can it drive it?</span> panels in the <a href="#chain" className="text-neon-cyan underline-offset-4 hover:underline">chains section</a> compare against. The <span className="text-neon-cyan">32 Ω</span> and <span className="text-neon-cyan">120 Ω</span> rows are there because they are the loads I actually use: <span className="text-neon-magenta">AKG K371</span> / <span className="text-neon-magenta">HiFiMAN Sundara</span> and <span className="text-neon-magenta">Sennheiser HD 560S</span>.
         </p>
-        <div className="grid gap-5 lg:grid-cols-3">
+        <div className="grid gap-5 lg:grid-cols-2">
           {dongleOutputs.map((d) => (
             <article
               key={d.name}
@@ -501,7 +525,7 @@ const Index = () => {
                   <tbody>
                     {d.rows.map((r) => (
                       <tr key={r.z} className="border-b border-border/60 last:border-b-0">
-                        <th scope="row" className="py-2 pr-3 font-semibold text-neon-magenta">{r.z}</th>
+                        <th scope="row" className="whitespace-nowrap py-2 pr-3 font-semibold text-neon-magenta">{r.z}</th>
                         <td className="py-2 pr-3 text-foreground/90">{r.power}</td>
                         <td className="py-2 pr-3 text-foreground/90">{r.voltage}</td>
                         <td className="py-2 pr-3 text-foreground/90">{r.current}</td>
