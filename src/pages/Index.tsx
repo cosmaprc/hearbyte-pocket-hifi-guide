@@ -65,21 +65,14 @@ const Index = () => {
 
       <Section id="chain" icon={Zap} title="My preferred audio chains" tone="magenta">
         <SubHeading spaced={false}>Shared base</SubHeading>
-        <div className="grid gap-5 md:grid-cols-2">
+        <div>
           <Card title="Source &amp; app">
             <Bullets
               items={[
                 <><span className="text-neon-magenta">Source:</span> <span className="text-neon-cyan">iPhone</span>.</>,
                 <><span className="text-neon-magenta">App:</span> <ExtLink href="https://music.apple.com/" className="text-neon-cyan">Apple Music</ExtLink> — <span className="text-neon-cyan">Lossless 24-bit / 48 kHz</span>, <GlossaryLink term="soundcheck">Sound Check</GlossaryLink> on.</>,
-                <><span className="text-neon-magenta">EQ:</span> for the untethered setups below, it's the <ExtLink href="https://www.rtings.com/headphones/learn/eq-repository" className="text-neon-cyan">rtings.com</ExtLink> target preference curve <span className="text-neon-cyan">PEQ</span> profile — or one of <ExtLink href="https://reddit.com/r/oratory1990/wiki/index/list_of_presets" className="text-neon-cyan">oratory1990's profiles</ExtLink>. I also use the <span className="text-neon-cyan">Dance EQ</span> preset from the Qudelix 5K, and my favourite is a headphone correction filter (<GlossaryLink term="hpcf">HpCF</GlossaryLink>) followed by a room <GlossaryLink term="brir">BRIR</GlossaryLink> for a virtual-speaker presentation — see the <a href="#virtual-speakers" className="text-neon-cyan underline-offset-4 hover:underline">virtual-speaker setup</a>.</>,
-              ]}
-            />
-          </Card>
-          <Card title="Optional iPhone DSP">
-            <Bullets
-              items={[
-                <><ExtLink href="https://effectdeck.nemut.ai/" className="text-neon-cyan">EffectDeck</ExtLink> runs <span className="text-neon-magenta">system-wide PEQ</span> and <GlossaryLink term="auv3">AUv3</GlossaryLink> plugins on iPhone, on top of streaming apps like Apple Music and Tidal — so streaming no longer means giving up EQ.</>,
-                <>The chains below don't use it unless they say so; their EQ lives on the <span className="text-neon-cyan">DAC</span> unless EffectDeck is listed. See <a href="#software" className="text-neon-cyan underline-offset-4 hover:underline">Software</a> for how I set it up.</>,
+                <><span className="text-neon-magenta">EQ:</span> my favourite is a headphone correction filter (<GlossaryLink term="hpcf">HpCF</GlossaryLink>) followed by a room <GlossaryLink term="brir">BRIR</GlossaryLink> for a virtual-speaker presentation — see the <a href="#virtual-speakers" className="text-neon-cyan underline-offset-4 hover:underline">virtual-speaker setup</a>. I also use the <span className="text-neon-cyan">Dance EQ</span> preset from the Qudelix 5K, with <GlossaryLink term="crossfeed">crossfeed</GlossaryLink> and possibly a <span className="text-neon-cyan">tube amp sim</span> or <span className="text-neon-cyan">tube oversampling filter</span>. For the untethered setups below, it's the <ExtLink href="https://www.rtings.com/headphones/learn/eq-repository" className="text-neon-cyan">rtings.com</ExtLink> target preference curve <span className="text-neon-cyan">PEQ</span> profile — or one of <ExtLink href="https://reddit.com/r/oratory1990/wiki/index/list_of_presets" className="text-neon-cyan">oratory1990's profiles</ExtLink>.</>,
+                <><span className="text-neon-magenta">DSP:</span> <ExtLink href="https://effectdeck.nemut.ai/" className="text-neon-cyan">EffectDeck</ExtLink> runs <span className="text-neon-magenta">system-wide PEQ</span> and <GlossaryLink term="auv3">AUv3</GlossaryLink> plugins on iPhone, on top of streaming apps like Apple Music and Tidal — so streaming no longer means giving up EQ. The chains below don't use it unless they say so; their EQ lives on the <span className="text-neon-cyan">DAC</span> unless EffectDeck is listed. See <a href="#software" className="text-neon-cyan underline-offset-4 hover:underline">Software</a> for how I set it up.</>,
               ]}
             />
           </Card>
