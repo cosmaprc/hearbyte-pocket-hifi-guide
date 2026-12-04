@@ -172,9 +172,17 @@ const Index = () => {
             <h4 className="mt-6 border-t border-border pt-4 text-base font-semibold text-neon-cyan">Wired</h4>
             <Bullets
               items={[
-                <><span className="text-neon-magenta">DAC:</span> <ExtLink href="https://neutronhifi.com/devices/dac/v1/details" className="text-neon-cyan">Neutron HiFi DAC V1</ExtLink>, connected to the iPhone over <span className="text-neon-cyan">USB-C</span>.</>,
+                <><span className="text-neon-magenta">DAC:</span> <ExtLink href="https://neutronhifi.com/devices/dac/v1/details" className="text-neon-cyan">Neutron HiFi DAC V1</ExtLink>, connected to the iPhone over <span className="text-neon-cyan">USB-C</span>, with <span className="text-neon-cyan">THD Compensation</span> set to <span className="text-neon-cyan">High Impedance</span> and <span className="text-neon-cyan">High Output</span>.</>,
                 <><span className="text-neon-magenta">EQ:</span> the <span className="text-neon-cyan">Dance EQ</span> preset from the Qudelix 5K, recreated on the Neutron DAC.</>,
                 <><span className="text-neon-magenta">DSP:</span> <GlossaryLink term="crossfeed">crossfeed</GlossaryLink> and Neutron's <span className="text-neon-cyan">tube oversampling filter</span>, both running on the DAC.</>,
+                <>
+                  <span className="text-neon-magenta">Alternative:</span> the EffectDeck chain from the Sundara card.
+                  <ul className="mt-1 space-y-1 border-l border-border pl-3 text-sm">
+                    <li><span className="text-neon-magenta">DAC:</span> <ExtLink href="https://fosiaudio.com/pages/fosi-audio-md3-magnetic-dac-headphone-amp" className="text-neon-cyan">Fosi Audio MD3</ExtLink>, connected to the iPhone over <span className="text-neon-cyan">USB-C</span>.</li>
+                    <li><span className="text-neon-magenta">DSP:</span> <a href="#effectdeck" className="text-neon-cyan underline-offset-4 hover:underline">EffectDeck</a> runs an HD 560S headphone correction filter (<GlossaryLink term="hpcf">HpCF</GlossaryLink>) followed by a room <GlossaryLink term="brir">BRIR</GlossaryLink>, for a virtual-speaker presentation.</li>
+                    <li><span className="text-neon-magenta">Headroom:</span> a negative-gain preamp before the filters and a level meter after them. See the <a href="#virtual-speakers" className="text-neon-cyan underline-offset-4 hover:underline">virtual-speaker setup</a> for the effect order and settings.</li>
+                  </ul>
+                </>,
               ]}
             />
           </Card>
@@ -308,6 +316,22 @@ const Index = () => {
                     </div>
 
                   </div>
+                </>,
+              ]}
+            />
+            <h4 className="mt-6 border-t border-border pt-4 text-base font-semibold text-neon-cyan">Wired</h4>
+            <Bullets
+              items={[
+                <><span className="text-neon-magenta">DAC:</span> <ExtLink href="https://neutronhifi.com/devices/dac/v1/details" className="text-neon-cyan">Neutron HiFi DAC V1</ExtLink>, connected to the iPhone over <span className="text-neon-cyan">USB-C</span>, with <span className="text-neon-cyan">THD Compensation</span> set to <span className="text-neon-cyan">Low Impedance</span> and <span className="text-neon-cyan">High Output</span>.</>,
+                <><span className="text-neon-magenta">EQ:</span> the <span className="text-neon-cyan">PEQ</span> profile above, recreated on the Neutron DAC.</>,
+                <><span className="text-neon-magenta">DSP:</span> <GlossaryLink term="crossfeed">crossfeed</GlossaryLink> and Neutron's <span className="text-neon-cyan">tube oversampling filter</span>, both running on the DAC.</>,
+                <>
+                  <span className="text-neon-magenta">Alternative:</span> the EffectDeck chain from the Sundara card.
+                  <ul className="mt-1 space-y-1 border-l border-border pl-3 text-sm">
+                    <li><span className="text-neon-magenta">DAC:</span> <ExtLink href="https://fosiaudio.com/pages/fosi-audio-md3-magnetic-dac-headphone-amp" className="text-neon-cyan">Fosi Audio MD3</ExtLink>, connected to the iPhone over <span className="text-neon-cyan">USB-C</span>.</li>
+                    <li><span className="text-neon-magenta">DSP:</span> <a href="#effectdeck" className="text-neon-cyan underline-offset-4 hover:underline">EffectDeck</a> runs an AKG K371 headphone correction filter (<GlossaryLink term="hpcf">HpCF</GlossaryLink>) followed by a room <GlossaryLink term="brir">BRIR</GlossaryLink>, for a virtual-speaker presentation.</li>
+                    <li><span className="text-neon-magenta">Headroom:</span> a negative-gain preamp before the filters and a level meter after them. See the <a href="#virtual-speakers" className="text-neon-cyan underline-offset-4 hover:underline">virtual-speaker setup</a> for the effect order and settings.</li>
+                  </ul>
                 </>,
               ]}
             />

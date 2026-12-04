@@ -8,3 +8,5 @@
 - [x] Group HD 560S and Sundara wired / untethered setups with concise wired DSP bullets
 - [x] Remove EarFun and Moondrop chain cards and unused glossary example
 - [x] Verify headphone cards on desktop and mobile and run existing tests
+- [x] HD 560S wired: Neutron THD Compensation (High Impedance / High Output) + EffectDeck alternative
+- [x] AKG K371: wired section with Neutron THD Compensation (Low Impedance / High Output) + EffectDeck alternative
