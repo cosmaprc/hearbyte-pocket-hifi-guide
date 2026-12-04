@@ -71,7 +71,7 @@ const Index = () => {
               items={[
                 <><span className="text-neon-magenta">Source:</span> <span className="text-neon-cyan">iPhone</span>.</>,
                 <><span className="text-neon-magenta">App:</span> <ExtLink href="https://music.apple.com/" className="text-neon-cyan">Apple Music</ExtLink> — <span className="text-neon-cyan">Lossless 24-bit / 48 kHz</span>, <GlossaryLink term="soundcheck">Sound Check</GlossaryLink> on.</>,
-                <><span className="text-neon-magenta">EQ:</span> when a chain below uses one, it's the <ExtLink href="https://www.rtings.com/headphones/learn/eq-repository" className="text-neon-cyan">rtings.com</ExtLink> target preference curve <span className="text-neon-cyan">PEQ</span> profile — or one of <ExtLink href="https://reddit.com/r/oratory1990/wiki/index/list_of_presets" className="text-neon-cyan">oratory1990's profiles</ExtLink>.</>,
+                <><span className="text-neon-magenta">EQ:</span> for the untethered setups below, it's the <ExtLink href="https://www.rtings.com/headphones/learn/eq-repository" className="text-neon-cyan">rtings.com</ExtLink> target preference curve <span className="text-neon-cyan">PEQ</span> profile — or one of <ExtLink href="https://reddit.com/r/oratory1990/wiki/index/list_of_presets" className="text-neon-cyan">oratory1990's profiles</ExtLink>.</>,
               ]}
             />
           </Card>
@@ -79,7 +79,7 @@ const Index = () => {
             <Bullets
               items={[
                 <><ExtLink href="https://effectdeck.nemut.ai/" className="text-neon-cyan">EffectDeck</ExtLink> runs <span className="text-neon-magenta">system-wide PEQ</span> and <GlossaryLink term="auv3">AUv3</GlossaryLink> plugins on iPhone, on top of streaming apps like Apple Music and Tidal — so streaming no longer means giving up EQ.</>,
-                <>The chains below don't use it unless they say so; their EQ lives on the <span className="text-neon-cyan">DAC</span> or headphone app. See <a href="#software" className="text-neon-cyan underline-offset-4 hover:underline">Software</a> for how I set it up.</>,
+                <>The chains below don't use it unless they say so; their EQ lives on the <span className="text-neon-cyan">DAC</span> unless EffectDeck is listed. See <a href="#software" className="text-neon-cyan underline-offset-4 hover:underline">Software</a> for how I set it up.</>,
               ]}
             />
           </Card>
@@ -90,10 +90,11 @@ const Index = () => {
           Every <span className="text-neon-magenta">Can it drive it?</span> panel below is worked out for an <span className="text-neon-cyan">85 dB SPL</span> average listening level, the reference the <a href="#calculator" className="text-neon-cyan underline-offset-4 hover:underline">calculator on this page</a> uses.
         </p>
         <div className="grid gap-5 md:grid-cols-2">
-          <Card title="1 · Sennheiser HD 560S — untethered">
+          <Card title="1 · Sennheiser HD 560S — wired/untethered">
+            <Bullets items={[<><span className="text-neon-magenta">Headphones:</span> <ExtLink href="https://en-uk.sennheiser.com/hd-560s" className="text-neon-cyan">Sennheiser HD 560S</ExtLink>.</>]} />
+            <h4 className="pt-4 text-base font-semibold text-neon-cyan">Untethered</h4>
             <Bullets
               items={[
-                <><span className="text-neon-magenta">Headphones:</span> <ExtLink href="https://en-uk.sennheiser.com/hd-560s" className="text-neon-cyan">Sennheiser HD 560S</ExtLink>.</>,
                 <><span className="text-neon-magenta">DAC:</span> <ExtLink href="https://www.qudelix.com/products/qudelix-5k" className="text-neon-cyan">Qudelix 5K</ExtLink>.</>,
                 <>
                   <span className="text-neon-magenta">No EQ:</span>
@@ -145,7 +146,7 @@ const Index = () => {
                     </div>
                   </div>
                 </>,
-                <><span className="text-neon-magenta">Untethered:</span> the <ExtLink href="https://www.qudelix.com/products/qudelix-5k" className="text-neon-cyan">Qudelix 5K</ExtLink> acts as a <GlossaryLink term="ldac">LDAC</GlossaryLink> Bluetooth receiver, fed by a <ExtLink href="https://www.fiio.com/airlink" className="text-neon-cyan">FiiO Air Link</ExtLink> adapter and powered by a <ExtLink href="https://www.fiio.com/productinfo/1507720.html" className="text-neon-cyan">FiiO Estick</ExtLink> battery instead of its internal battery.</>,
+                <><span className="text-neon-magenta">Connection:</span> the <ExtLink href="https://www.qudelix.com/products/qudelix-5k" className="text-neon-cyan">Qudelix 5K</ExtLink> acts as a <GlossaryLink term="ldac">LDAC</GlossaryLink> Bluetooth receiver, fed by a <ExtLink href="https://www.fiio.com/airlink" className="text-neon-cyan">FiiO Air Link</ExtLink> adapter and powered by a <ExtLink href="https://www.fiio.com/productinfo/1507720.html" className="text-neon-cyan">FiiO Estick</ExtLink> battery instead of its internal battery.</>,
               ]}
             />
             <div className="mt-4 rounded-lg border border-neon-magenta/40 bg-neon-magenta/5 p-4">
@@ -168,11 +169,20 @@ const Index = () => {
                 className="h-40 w-full rounded-lg border border-border object-cover object-top md:h-48"
               />
             </div>
-          </Card>
-          <Card title="2 · HiFiMAN Sundara (2022) — untethered">
+            <h4 className="mt-6 border-t border-border pt-4 text-base font-semibold text-neon-cyan">Wired</h4>
             <Bullets
               items={[
-                <><span className="text-neon-magenta">Headphones:</span> <ExtLink href="https://hifiman.com/products/detail/305" className="text-neon-cyan">HiFiMAN Sundara (2022)</ExtLink>.</>,
+                <><span className="text-neon-magenta">DAC:</span> <ExtLink href="https://neutronhifi.com/devices/dac/v1/details" className="text-neon-cyan">Neutron HiFi DAC V1</ExtLink>, connected to the iPhone over <span className="text-neon-cyan">USB-C</span>.</>,
+                <><span className="text-neon-magenta">EQ:</span> the <span className="text-neon-cyan">Dance EQ</span> preset from the Qudelix 5K, recreated on the Neutron DAC.</>,
+                <><span className="text-neon-magenta">DSP:</span> <GlossaryLink term="crossfeed">crossfeed</GlossaryLink> and Neutron's <span className="text-neon-cyan">tube oversampling filter</span>, both running on the DAC.</>,
+              ]}
+            />
+          </Card>
+          <Card title="2 · HiFiMAN Sundara (2022) — wired/untethered">
+            <Bullets items={[<><span className="text-neon-magenta">Headphones:</span> <ExtLink href="https://hifiman.com/products/detail/305" className="text-neon-cyan">HiFiMAN Sundara (2022)</ExtLink>.</>]} />
+            <h4 className="pt-4 text-base font-semibold text-neon-cyan">Untethered</h4>
+            <Bullets
+              items={[
                 <><span className="text-neon-magenta">DAC:</span> <ExtLink href="https://www.qudelix.com/products/qudelix-5k" className="text-neon-cyan">Qudelix 5K</ExtLink>.</>,
                 <>
                   <span className="text-neon-magenta">No EQ:</span>
@@ -224,7 +234,7 @@ const Index = () => {
                     </div>
                   </div>
                 </>,
-                <><span className="text-neon-magenta">Untethered:</span> the <ExtLink href="https://www.qudelix.com/products/qudelix-5k" className="text-neon-cyan">Qudelix 5K</ExtLink> acts as a <GlossaryLink term="ldac">LDAC</GlossaryLink> Bluetooth receiver, fed by a <ExtLink href="https://www.fiio.com/airlink" className="text-neon-cyan">FiiO Air Link</ExtLink> adapter and powered by a <ExtLink href="https://www.fiio.com/productinfo/1507720.html" className="text-neon-cyan">FiiO Estick</ExtLink> battery instead of its internal battery.</>,
+                <><span className="text-neon-magenta">Connection:</span> the <ExtLink href="https://www.qudelix.com/products/qudelix-5k" className="text-neon-cyan">Qudelix 5K</ExtLink> acts as a <GlossaryLink term="ldac">LDAC</GlossaryLink> Bluetooth receiver, fed by a <ExtLink href="https://www.fiio.com/airlink" className="text-neon-cyan">FiiO Air Link</ExtLink> adapter and powered by a <ExtLink href="https://www.fiio.com/productinfo/1507720.html" className="text-neon-cyan">FiiO Estick</ExtLink> battery instead of its internal battery.</>,
               ]}
             />
             <div className="mt-4 rounded-lg border border-neon-magenta/40 bg-neon-magenta/5 p-4">
@@ -259,6 +269,14 @@ const Index = () => {
                 className="h-40 w-full rounded-lg border border-border object-cover object-top md:h-48"
               />
             </div>
+            <h4 className="mt-6 border-t border-border pt-4 text-base font-semibold text-neon-cyan">Wired</h4>
+            <Bullets
+              items={[
+                <><span className="text-neon-magenta">DAC:</span> <ExtLink href="https://fosiaudio.com/pages/fosi-audio-md3-magnetic-dac-headphone-amp" className="text-neon-cyan">Fosi Audio MD3</ExtLink>, connected to the iPhone over <span className="text-neon-cyan">USB-C</span>.</>,
+                <><span className="text-neon-magenta">DSP:</span> <a href="#effectdeck" className="text-neon-cyan underline-offset-4 hover:underline">EffectDeck</a> runs a Sundara headphone correction filter (<GlossaryLink term="hpcf">HpCF</GlossaryLink>) followed by a room <GlossaryLink term="brir">BRIR</GlossaryLink>, for a virtual-speaker presentation.</>,
+                <><span className="text-neon-magenta">Headroom:</span> a negative-gain preamp before the filters and a level meter after them. See the <a href="#virtual-speakers" className="text-neon-cyan underline-offset-4 hover:underline">virtual-speaker setup</a> for the effect order and settings.</>,
+              ]}
+            />
           </Card>
           <Card title="3 · AKG K371 — wired">
             <Bullets
@@ -291,117 +309,6 @@ const Index = () => {
 
                   </div>
                 </>,
-              ]}
-            />
-          </Card>
-          <Card title="4 · EarFun Wave Pro X — wireless/wired" href="https://www.myearfun.com/eu/headphones/earfun-wave-pro-x-hi-res-hybrid-anc-true-wireless-headphones-black">
-            <Bullets
-              items={[
-                <><span className="text-neon-magenta">Headphones:</span> <span className="text-neon-cyan">EarFun Wave Pro X</span>.</>,
-                <><span className="text-neon-magenta">Wireless:</span> Bluetooth with <GlossaryLink term="ldac">LDAC</GlossaryLink> and <span className="text-neon-cyan">aptX Lossless</span>.</>,
-                <><span className="text-neon-magenta">On iPhone:</span> I use a <ExtLink href="https://www.fiio.com/airlink" className="text-neon-cyan">FiiO Air Link</ExtLink> adapter to get <span className="text-neon-cyan">aptX Lossless</span> from the iPhone's USB-C port.</>,
-                <><span className="text-neon-magenta">App:</span> the <span className="text-neon-cyan">EarFun Audio App</span> is responsive and useful — 10-band <span className="text-neon-cyan">GEQ</span>, 10-band <span className="text-neon-cyan">PEQ</span>, EQ profiles, plus <span className="text-neon-cyan">Personalised Sound</span> and <span className="text-neon-cyan">My Sound Profile</span> features.</>,
-                <>
-                  <span className="text-neon-magenta">Best GEQ profile to date:</span> use these 10-band values in the EarFun app.
-                  <div className="overflow-x-auto">
-                    <table className="mt-2 w-full min-w-[12rem] border-collapse text-left text-xs">
-                      <thead>
-                        <tr className="border-b border-border">
-                          <th scope="col" className="py-1.5 pr-3 font-semibold uppercase tracking-widest text-neon-cyan">Freq</th>
-                          <th scope="col" className="py-1.5 font-semibold uppercase tracking-widest text-neon-cyan">Gain</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        <tr className="border-b border-border/60 last:border-b-0"><td className="py-1.5 pr-3 text-foreground/90">31.5 Hz</td><td className="py-1.5 text-neon-cyan">0 dB</td></tr>
-                        <tr className="border-b border-border/60 last:border-b-0"><td className="py-1.5 pr-3 text-foreground/90">63 Hz</td><td className="py-1.5 text-neon-cyan">-1 dB</td></tr>
-                        <tr className="border-b border-border/60 last:border-b-0"><td className="py-1.5 pr-3 text-foreground/90">125 Hz</td><td className="py-1.5 text-neon-cyan">-1 dB</td></tr>
-                        <tr className="border-b border-border/60 last:border-b-0"><td className="py-1.5 pr-3 text-foreground/90">250 Hz</td><td className="py-1.5 text-neon-cyan">-1 dB</td></tr>
-                        <tr className="border-b border-border/60 last:border-b-0"><td className="py-1.5 pr-3 text-foreground/90">500 Hz</td><td className="py-1.5 text-neon-cyan">0 dB</td></tr>
-                        <tr className="border-b border-border/60 last:border-b-0"><td className="py-1.5 pr-3 text-foreground/90">1 kHz</td><td className="py-1.5 text-neon-cyan">+1 dB</td></tr>
-                        <tr className="border-b border-border/60 last:border-b-0"><td className="py-1.5 pr-3 text-foreground/90">2 kHz</td><td className="py-1.5 text-neon-cyan">+1 dB</td></tr>
-                        <tr className="border-b border-border/60 last:border-b-0"><td className="py-1.5 pr-3 text-foreground/90">4 kHz</td><td className="py-1.5 text-neon-cyan">+3 dB</td></tr>
-                        <tr className="border-b border-border/60 last:border-b-0"><td className="py-1.5 pr-3 text-foreground/90">8 kHz</td><td className="py-1.5 text-neon-cyan">-3 dB</td></tr>
-                        <tr className="border-b border-border/60 last:border-b-0"><td className="py-1.5 pr-3 text-foreground/90">16 kHz</td><td className="py-1.5 text-neon-cyan">+1 dB</td></tr>
-                      </tbody>
-                    </table>
-                  </div>
-                </>,
-                <><span className="text-neon-magenta">ANC:</span> hybrid active noise cancellation.</>,
-                <><span className="text-neon-magenta">Controls:</span> physical buttons.</>,
-                <><span className="text-neon-magenta">Wear &amp; carry:</span> comfortable, foldable, and ships with a hard case.</>,
-                <><span className="text-neon-magenta">Wired fallback:</span> works over <span className="text-neon-cyan">USB-C</span> digital audio or a <span className="text-neon-cyan">3.5 mm</span> cable.</>,
-                <><span className="text-neon-magenta">Price:</span> well under <span className="text-neon-cyan">£150</span> (~€150).</>,
-              ]}
-            />
-          </Card>
-          <Card title="5 · Moondrop × Wuthering Waves U.C.T.S. — wireless">
-            <Bullets
-              items={[
-                <><span className="text-neon-magenta">Earphones:</span> <ExtLink href="https://moondroplab.com/en/products/ucts" className="text-neon-cyan">Moondrop × Wuthering Waves U.C.T.S.</ExtLink> open-ear (<GlossaryLink term="ows">OWS</GlossaryLink>) clip-ons.</>,
-                <><span className="text-neon-magenta">Connection:</span> <ExtLink href="https://www.tempotec.net/" className="text-neon-cyan">Tempotec LHDC One</ExtLink> Bluetooth adapter.</>,
-              ]}
-            />
-            <div className="mt-4 rounded-lg border border-neon-magenta/40 bg-neon-magenta/5 p-4">
-              <p className="text-xs font-semibold uppercase tracking-widest text-neon-cyan">Tips & tricks</p>
-              <div className="mt-3 space-y-3 text-sm text-foreground/85">
-                <p>
-                  <span className="font-semibold text-neon-magenta">HiRes on iPhone:</span> To get hi-res on an iPhone, try the <ExtLink href="https://www.tempotec.net/" className="text-neon-cyan">Tempotec LHDC One</ExtLink> USB-C Bluetooth dongle. Select <em>Other device</em> when first plugging in and raise the iPhone volume to max. Then open the Moondrop app and set a touch control for volume up and one for volume down. You now have hi-res with upsampling to <span className="text-neon-cyan">192 kHz</span> and independent earphone hardware volume control on iPhone.
-                </p>
-                <p>
-                  <span className="font-semibold text-neon-magenta">Not enough volume?</span> Try setting the standard tuning profile, then set all the default PEQ bands to the max <span className="text-neon-cyan">+3 dB</span> while using the minimum <span className="text-neon-cyan">Q value 0.20</span>. You should see the same frequency-response shape move up the graph, so you have now increased its overall volume/loudness — though I can't say for sure if or how much distortion this may introduce.
-                </p>
-                <div>
-                  <p className="mb-1">
-                    <span className="font-semibold text-neon-magenta">Want more bass?</span> Try this manual, easy-to-set-up PEQ:
-                  </p>
-                  <div className="overflow-x-auto">
-                    <table className="w-full min-w-[16rem] border-collapse text-left text-xs">
-                      <thead>
-                        <tr className="border-b border-border">
-                          <th scope="col" className="py-2 pr-3 font-semibold uppercase tracking-widest text-neon-cyan">Freq</th>
-                          <th scope="col" className="py-2 pr-3 font-semibold uppercase tracking-widest text-neon-cyan">Gain</th>
-                          <th scope="col" className="py-2 font-semibold uppercase tracking-widest text-neon-cyan">Q</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        <tr className="border-b border-border/60 last:border-b-0">
-                          <td className="py-2 pr-3 text-foreground/90">20 Hz</td>
-                          <td className="py-2 pr-3 text-neon-cyan">-12 dB</td>
-                          <td className="py-2 text-foreground/90">0.71</td>
-                        </tr>
-                        <tr className="border-b border-border/60 last:border-b-0">
-                          <td className="py-2 pr-3 text-foreground/90">30 Hz</td>
-                          <td className="py-2 pr-3 text-neon-cyan">+3 dB</td>
-                          <td className="py-2 text-foreground/90">0.71</td>
-                        </tr>
-                        <tr className="border-b border-border/60 last:border-b-0">
-                          <td className="py-2 pr-3 text-foreground/90">50 Hz</td>
-                          <td className="py-2 pr-3 text-neon-cyan">+3 dB</td>
-                          <td className="py-2 text-foreground/90">0.71</td>
-                        </tr>
-                        <tr className="border-b border-border/60 last:border-b-0">
-                          <td className="py-2 pr-3 text-foreground/90">60 Hz</td>
-                          <td className="py-2 pr-3 text-neon-cyan">+3 dB</td>
-                          <td className="py-2 text-foreground/90">0.71</td>
-                        </tr>
-                        <tr className="border-b border-border/60 last:border-b-0">
-                          <td className="py-2 pr-3 text-foreground/90">70 Hz</td>
-                          <td className="py-2 pr-3 text-neon-cyan">+3 dB</td>
-                          <td className="py-2 text-foreground/90">0.71</td>
-                        </tr>
-                      </tbody>
-                    </table>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </Card>
-          <Card title="6 · Moondrop Pill — wireless">
-            <Bullets
-              items={[
-                <><span className="text-neon-magenta">Earbuds:</span> <ExtLink href="https://moondroplab.com/en/products/pill" className="text-neon-cyan">Moondrop Pill</ExtLink>.</>,
-                <><span className="text-neon-magenta">EQ:</span> in the <span className="text-neon-cyan">Moondrop app</span> I keep the default bands, drop every Q to the minimum (<span className="text-neon-cyan">0.20</span>), then push all bands to max. That works out as a flat <span className="text-neon-cyan">+3 dB</span> lift across the board — on iPhone it buys about one volume step, so <span className="text-neon-cyan">85%</span> gets me where 100% used to.</>,
-                <><span className="text-neon-magenta">Connection:</span> Bluetooth <span className="text-neon-cyan">AAC</span> straight from the phone.</>,
               ]}
             />
           </Card>
@@ -1015,7 +922,7 @@ const Index = () => {
           </div>
           <div id="g-ows" className="scroll-mt-24">
             <Card title="OWS">
-              <p><span className="text-neon-cyan">Open Wearable Stereo</span> — an open-fit earbud that clips to or rests on the ear without sealing the canal, leaving you aware of your surroundings (e.g. the Moondrop × Wuthering Waves U.C.T.S.).</p>
+              <p><span className="text-neon-cyan">Open Wearable Stereo</span> — an open-fit earbud that clips to or rests on the ear without sealing the canal, leaving you aware of your surroundings.</p>
             </Card>
           </div>
           <div id="g-replaygain" className="scroll-mt-24">
