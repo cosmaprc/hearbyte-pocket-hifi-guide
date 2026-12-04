@@ -75,6 +75,14 @@ const Index = () => {
               ]}
             />
           </Card>
+          <Card title="Optional iPhone DSP">
+            <Bullets
+              items={[
+                <><ExtLink href="https://effectdeck.nemut.ai/" className="text-neon-cyan">EffectDeck</ExtLink> runs <span className="text-neon-magenta">system-wide PEQ</span> and <GlossaryLink term="auv3">AUv3</GlossaryLink> plugins on iPhone, on top of streaming apps like Apple Music and Tidal — so streaming no longer means giving up EQ.</>,
+                <>The chains below don't use it unless they say so; their EQ lives on the <span className="text-neon-cyan">DAC</span> or headphone app. See <a href="#software" className="text-neon-cyan underline-offset-4 hover:underline">Software</a> for how I set it up.</>,
+              ]}
+            />
+          </Card>
         </div>
 
         <SubHeading>Chains</SubHeading>
@@ -684,7 +692,7 @@ const Index = () => {
 
         <div>
           <SubHeading>Other DACs</SubHeading>
-          <div className="grid gap-5 md:grid-cols-3">
+          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
             <Card title="FiiO JIEZI" href="https://fiio.com/newsinfo/1065510.html">
               <p>A tiny, cheap <span className="text-neon-cyan">USB-C</span> dongle DAC. The easiest way to get clean sound out of a phone with no headphone jack.</p>
             </Card>
@@ -698,6 +706,15 @@ const Index = () => {
             </Card>
             <Card title="Neutron HiFi DAC V1" href="https://neutronhifi.com/devices/dac/v1/details">
               <p>One of the first dongles to put real <span className="text-neon-cyan">DSP</span> on the device: almost everything from the Neutron Player, plus extras like <span className="text-neon-cyan">THD Compensation</span>. Read the manual; it documents all of it.</p>
+            </Card>
+            <Card title="Fosi Audio MD3" href="https://fosiaudio.com/pages/fosi-audio-md3-magnetic-dac-headphone-amp">
+              <Bullets
+                items={[
+                  <><span className="text-neon-magenta">MagSafe</span> magnets snap it flat to the back of the phone, so there's no dongle dangling off the port.</>,
+                  <><span className="text-neon-cyan">ES9039Q2M</span> DAC with a <span className="text-neon-cyan">balanced</span> output rated up to <span className="text-neon-cyan">180 mW × 2</span>.</>,
+                  <>Dual <span className="text-neon-cyan">USB-C</span> ports with <span className="text-neon-magenta">pass-through charging</span>, so you can listen and charge at the same time.</>,
+                ]}
+              />
             </Card>
           </div>
           <p className="mt-4 text-sm text-foreground/85">
@@ -720,7 +737,7 @@ const Index = () => {
                 <>Streaming service on both <ExtLink href="https://apps.apple.com/us/app/apple-music/id1108187390" className="text-neon-cyan">iOS</ExtLink> and <ExtLink href="https://play.google.com/store/apps/details?id=com.apple.android.music" className="text-neon-cyan">Android</ExtLink>.</>,
                 <><span className="text-neon-cyan">Lossless</span> enabled at <span className="text-neon-magenta">24-bit / 48 kHz</span> — plenty for headphones, and easier on battery and bandwidth than higher rates.</>,
                 <><GlossaryLink term="soundcheck">Sound Check</GlossaryLink> on, so track-to-track loudness stays consistent — the streaming equivalent of <GlossaryLink term="replaygain">ReplayGain</GlossaryLink>.</>,
-                <>No other DSP layered on top here — <span className="text-neon-cyan">EQ</span> and DSP work happens in the player apps or on the <span className="text-neon-cyan">DAC</span>.</>,
+                <>No DSP inside the app itself — <span className="text-neon-cyan">EQ</span> and DSP happen on the <span className="text-neon-cyan">DAC</span>, or system-wide through <a href="#effectdeck" className="text-neon-cyan underline-offset-4 hover:underline">EffectDeck</a> on iPhone.</>,
               ]}
             />
           </Card>
@@ -763,6 +780,41 @@ const Index = () => {
             />
           </Card>
         </div>
+
+        <SubHeading>System-wide DSP on iPhone</SubHeading>
+        <div className="grid gap-5 md:grid-cols-2">
+          <div id="effectdeck" className="scroll-mt-24">
+            <Card title="EffectDeck" href="https://effectdeck.nemut.ai/">
+              <Bullets
+                items={[
+                  <>An <span className="text-neon-cyan">iPhone</span> and <span className="text-neon-cyan">iPad</span> app that adds audio effects to every other app: <span className="text-neon-magenta">system-wide PEQ</span> plus hosting for <GlossaryLink term="auv3">AUv3</GlossaryLink> plugins. It works with Apple Music and Tidal, which used to be the gap on iOS.</>,
+                  <>Build a chain of effects in order. I start with a <span className="text-neon-cyan">Volume</span> effect as a negative-gain <span className="text-neon-magenta">preamp</span> and end with a <span className="text-neon-cyan">Level Meter</span>, so I can see if anything clips.</>,
+                  <>What I run through it: <span className="text-neon-cyan">PEQ</span> (including the <span className="text-neon-magenta">Dance EQ</span> preset taken from the Qudelix 5K), headphone correction profiles, tube amp simulations and tube-style oversampling filters, and <GlossaryLink term="crossfeed">crossfeed</GlossaryLink> or <GlossaryLink term="brir">BRIR</GlossaryLink> spatial effects.</>,
+                  <><ExtLink href="https://effetune.frieve.com/docs/plugins/analyzer.html" className="text-neon-cyan">EffeTune's Analog Meter Analyzer</ExtLink> has a <span className="text-neon-cyan">Loudness</span> mode, which makes it easy to <a href="#shootout" className="text-neon-cyan underline-offset-4 hover:underline">level-match EQ profiles</a>.</>,
+                ]}
+              />
+            </Card>
+          </div>
+          <div id="virtual-speakers" className="scroll-mt-24">
+            <Card title="Virtual speakers in your headphones">
+              <p>
+                A <GlossaryLink term="brir">BRIR</GlossaryLink> makes headphones sound like a pair of speakers in front of you in a real room. Combined with a headphone correction filter (<GlossaryLink term="hpcf">HpCF</GlossaryLink>), it moves the music out of your head. Based on EffectDeck's guide, <ExtLink href="https://effectdeck.nemut.ai/guide/brir" className="text-neon-cyan">Put a pair of speakers inside your headphones</ExtLink>, using files from Shanon Pearce's <ExtLink href="https://github.com/ShanonPearce/ASH-Listening-Set" className="text-neon-cyan">ASH Listening Set</ExtLink>.
+              </p>
+              <ol className="mt-3 list-decimal space-y-2 pl-5 marker:text-neon-cyan">
+                <li><span className="text-neon-magenta">Volume</span> — negative-gain preamp for headroom. I start at <span className="text-neon-cyan">-15 dB</span>; with Sound Check on, <span className="text-neon-cyan">-18 dB</span> is enough to stop clipping, and with it off I've had to go as low as <span className="text-neon-cyan">-26 dB</span>.</li>
+                <li><span className="text-neon-magenta">IR Reverb (Mono)</span> — your headphone's <ExtLink href="https://github.com/ShanonPearce/ASH-Listening-Set/tree/main/HpCFs/FIRs" className="text-neon-cyan">HpCF</ExtLink> file ending in <span className="font-mono text-xs text-neon-cyan">Average.wav</span>, e.g. <span className="font-mono text-xs text-neon-cyan">HpCF_Sennheiser_HD560S__Average.wav</span>. It must come <span className="text-neon-magenta">before</span> the room.</li>
+                <li><span className="text-neon-magenta">IR Reverb (True Stereo)</span> — a room <ExtLink href="https://github.com/ShanonPearce/ASH-Listening-Set/tree/main/BRIRs" className="text-neon-cyan">BRIR</ExtLink> file ending in <span className="font-mono text-xs text-neon-cyan">True_Stereo.wav</span>. I use <span className="text-neon-cyan">Room 01, Calypso</span>.</li>
+                <li><span className="text-neon-magenta">Level Meter</span> — if the output clips, lower the preamp further.</li>
+              </ol>
+              <p className="mt-3">
+                Both IR Reverb stages: <span className="text-neon-cyan">Latency 1024 samples</span>, <span className="text-neon-cyan">Convolution Rate Full</span>, <span className="text-neon-cyan">Wet Level 0 dB</span>, <span className="text-neon-cyan">Dry off</span>, <span className="text-neon-cyan">Direct Cut off</span>.
+              </p>
+              <p className="mt-3 text-foreground/75">
+                The preamp values come from my setup (Apple Music, Sound Check on). Yours depend on your source, normalization, headphone correction and room file.
+              </p>
+            </Card>
+          </div>
+        </div>
       </Section>
 
       <Divider />
@@ -775,6 +827,36 @@ const Index = () => {
             </p>
 
           </Card>
+          <Card title="How I choose headphones">
+            <p>Before buying a wired headphone or IEM, I check four sources for measurements, comparisons and EQ options:</p>
+            <Bullets
+              items={[
+                <>Has <ExtLink href="https://www.rtings.com/headphones" className="text-neon-cyan">RTINGS</ExtLink> reviewed it? Their <ExtLink href="https://www.rtings.com/headphones/learn/eq-repository" className="text-neon-cyan">EQ repository</ExtLink> has settings for several target curves, so you can try more than one.</>,
+                <>Has Amir reviewed it on <ExtLink href="https://www.audiosciencereview.com/forum/index.php" className="text-neon-cyan">Audio Science Review</ExtLink>? That's another set of measurements, often with an EQ profile.</>,
+                <>Does <ExtLink href="https://reddit.com/r/oratory1990/wiki/index/list_of_presets" className="text-neon-cyan">oratory1990</ExtLink> have a profile for it?</>,
+                <>Does <ExtLink href="https://www.toneboosters.com/tb_morphit_v1.html" className="text-neon-cyan">ToneBoosters Morphit</ExtLink> support it? Its simulation mode lets you hear roughly how other headphones might sound.</>,
+              ]}
+            />
+            <p>Picked this way: <span className="text-neon-magenta">Sennheiser HD 560S</span>, <span className="text-neon-magenta">HiFiMAN Sundara</span>, <span className="text-neon-magenta">AKG K371</span>, <span className="text-neon-magenta">Truthear Zero</span> and <ExtLink href="https://crinear.com/daybreak" className="text-neon-magenta">CrinEar Daybreak</ExtLink>.</p>
+          </Card>
+          <div id="shootout" className="scroll-mt-24 md:col-span-2">
+            <Card title="Level-matched target curve shootout">
+              <p>
+                A louder EQ profile almost always sounds "better" at first, so comparing <GlossaryLink term="target">target curves</GlossaryLink> only means something once they play at the same loudness. I did this entirely on an iPhone with <a href="#effectdeck" className="text-neon-cyan underline-offset-4 hover:underline">EffectDeck</a>, using the <span className="text-neon-cyan">HD 560S</span>, a <span className="text-neon-cyan">Neutron HiFi DAC V1</span> and Tidal.
+              </p>
+              <ol className="mt-3 list-decimal space-y-2 pl-5 marker:text-neon-cyan">
+                <li>Chain per profile: <span className="text-neon-cyan">Volume</span> (preamp) → <span className="text-neon-cyan">EQ</span> → <span className="text-neon-cyan">Volume</span> (post-EQ level trim) → <span className="text-neon-cyan">Analog Meter</span>.</li>
+                <li>Play the same <ExtLink href="https://youtu.be/OwdPQj3JFdI" className="text-neon-cyan">pink-noise signal</ExtLink> for about 30 seconds per profile and read the <span className="text-neon-magenta">Integrated</span> loudness in the meter's Loudness mode.</li>
+                <li>Take the quietest profile as the baseline and lower the post-EQ volume of the others until their readings match.</li>
+              </ol>
+              <p className="mt-3">
+                Ten profiles, nine targets: oratory1990 Harman, RTINGS Diffuse Field, RTINGS, SenseLab Aizu, SoundGuys Consumer, SoundGuys Studio, and Morphit Studio, Harman, HiFi and Commute.
+              </p>
+              <p className="mt-3">
+                <span className="text-neon-magenta">SenseLab Aizu</span> was my favourite, for its tonal balance and sense of depth. oratory1990 Harman pushed vocals forward, RTINGS sounded balanced, RTINGS Diffuse Field was too bright and thin for me, and SoundGuys Consumer was bassier and muddier. This was sighted listening, so treat it as my preference, not a ranking. <ExtLink href="https://www.audiosciencereview.com/forum/index.php?threads/level-matched-headphone-target-curve-shootout-on-an-iphone-using-effectdeck.74150/" className="text-neon-cyan">Full write-up on ASR</ExtLink>.
+              </p>
+            </Card>
+          </div>
         </div>
       </Section>
 
@@ -856,9 +938,19 @@ const Index = () => {
               <p><span className="text-neon-cyan">Adaptive Loudness Compensation</span> (Neutron) — adjusts tonal balance for how loudly you are listening, so quiet listening keeps its bass and treble instead of thinning out.</p>
             </Card>
           </div>
+          <div id="g-auv3" className="scroll-mt-24">
+            <Card title="AUv3">
+              <p><span className="text-neon-cyan">Audio Unit v3</span> — Apple's plugin format for audio effects on iPhone, iPad and Mac. Host apps like EffectDeck load AUv3 plugins into a chain.</p>
+            </Card>
+          </div>
           <div id="g-ldac" className="scroll-mt-24">
             <Card title="Bluetooth codecs (AAC, aptX, LDAC, LHDC)">
               <p>The rules used to compress audio for the Bluetooth link. <span className="text-neon-cyan">AAC</span> is the lossy baseline, <span className="text-neon-cyan">aptX HD</span> and <span className="text-neon-cyan">LDAC</span> carry more data (LDAC up to 990 kbps), and <span className="text-neon-cyan">aptX Lossless</span> is bit-exact CD quality. <span className="text-neon-cyan">LHDC High Resolution</span> goes up to 24-bit / 192 kHz, while <span className="text-neon-cyan">LHDC Lossless</span> is bit-exact 16-bit / 44.1 kHz. Both ends must support the same codec.</p>
+            </Card>
+          </div>
+          <div id="g-brir" className="scroll-mt-24">
+            <Card title="BRIR">
+              <p><span className="text-neon-cyan">Binaural Room Impulse Response</span> — a recording of how a pair of speakers in a real room reaches your ears, including direct sound, interaural cues and reflections. Convolving music with it makes headphones sound like those speakers.</p>
             </Card>
           </div>
           <div id="g-crossfeed" className="scroll-mt-24">
@@ -894,6 +986,11 @@ const Index = () => {
           <div id="g-frc" className="scroll-mt-24">
             <Card title="FRC / AutoEQ">
               <p><span className="text-neon-cyan">Frequency Response Correction</span> (Neutron's term) and <span className="text-neon-cyan">AutoEQ</span> both apply measured headphone-correction filters so a given headphone matches a chosen <span className="text-neon-cyan">target curve</span>.</p>
+            </Card>
+          </div>
+          <div id="g-hpcf" className="scroll-mt-24">
+            <Card title="HpCF">
+              <p><span className="text-neon-cyan">Headphone Correction Filter</span> — a per-model filter that brings a headphone's response towards a diffuse-field reference, so a BRIR sounds the way it was designed to.</p>
             </Card>
           </div>
           <div id="g-iem" className="scroll-mt-24">
@@ -969,6 +1066,9 @@ const Index = () => {
                 <><ExtLink href="https://autoeq.app/" className="text-neon-cyan">AutoEQ</ExtLink> builds a parametric EQ preset from measurement data to hit a target curve.</>,
                 <>Someone has often already built the preset you want; <ExtLink href="https://peqdb.com/" className="text-neon-cyan">PEQdb</ExtLink> is searchable by headphone and IEM.</>,
                 <><ExtLink href="https://opra.roon.app/" className="text-neon-cyan">OPRA</ExtLink> — Roon's headphone preference rating explorer.</>,
+                <><ExtLink href="https://www.toneboosters.com/tb_morphit_v1.html" className="text-neon-cyan">ToneBoosters Morphit</ExtLink> — headphone correction, target curves and headphone simulation.</>,
+                <><ExtLink href="https://effectdeck.nemut.ai/" className="text-neon-cyan">EffectDeck</ExtLink> for system-wide EQ and plugins on iPhone, and <ExtLink href="https://effetune.frieve.com/docs/plugins/analyzer.html" className="text-neon-cyan">EffeTune's analyzers</ExtLink> for loudness metering.</>,
+                <><ExtLink href="https://github.com/ShanonPearce/ASH-Listening-Set" className="text-neon-cyan">ASH Listening Set</ExtLink> — free BRIRs and headphone correction filters.</>,
                 <>The preference-curve profiles I use come from the <ExtLink href="https://www.rtings.com/headphones/learn/eq-repository" className="text-neon-cyan">RTINGS EQ Repository</ExtLink>, or from <ExtLink href="https://reddit.com/r/oratory1990/wiki/index/list_of_presets" className="text-neon-cyan">oratory1990's preset list</ExtLink>.</>,
               ]}
             />
@@ -1021,6 +1121,15 @@ const Index = () => {
                 ]}
               />
             </div>
+          </Card>
+          <Card title="My write-ups">
+            <Bullets
+              items={[
+                <><ExtLink href="https://www.audiosciencereview.com/forum/index.php?threads/after-years-in-the-hobby-this-is-how-i-approach-building-a-wired-portable-headphone-setup-measurements-headroom-dsp.74716/" className="text-neon-cyan">How I build a wired portable headphone setup</ExtLink> — measurements, headroom and DSP.</>,
+                <><ExtLink href="https://www.audiosciencereview.com/forum/index.php?threads/level-matched-headphone-target-curve-shootout-on-an-iphone-using-effectdeck.74150/" className="text-neon-cyan">Level-matched target curve shootout</ExtLink> on an iPhone with EffectDeck.</>,
+                <><ExtLink href="https://www.audiosciencereview.com/forum/index.php?threads/putting-a-pair-of-speakers-inside-your-headphones-with-effectdeck-ir-reverb-and-brir.74754/" className="text-neon-cyan">Putting speakers inside your headphones</ExtLink> with EffectDeck, IR Reverb and BRIR.</>,
+              ]}
+            />
           </Card>
           <Card title="Learning">
             <Bullets
